@@ -53,7 +53,10 @@ docs/ARCHITECTURE.md       system design, algorithms, scaling path, sources
 
 **Vercel (demo only).** `app.py`, `requirements.txt` and `vercel.json` at the root let Vercel run the app as one
 Python function. Set `REMIND_SECRET` (any long random string) in the project's environment variables so signed
-video links work across instances. Vercel can only write to `/tmp`, which is wiped whenever an instance is recycled:
+video links work across instances.
+For a login that always exists, also set `REMIND_LOGIN_EMAIL` and `REMIND_LOGIN_PASSWORD` (8+ characters);
+the account is created, or its password re-synced, on every start. It is an admin (sees Learners and can take
+the course); set `REMIND_LOGIN_ROLE=learner` for a plain learner. Vercel can only write to `/tmp`, which is wiped whenever an instance is recycled:
 accounts and progress **will not persist**. Good for showing the app, not for real learners.
 
 **Real learners.** Use a host with a persistent disk (Railway, Fly.io or Render with a volume, or any VPS):

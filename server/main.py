@@ -7,6 +7,7 @@ import copy
 import csv
 import io
 import json
+import os
 import re
 import time
 from contextlib import asynccontextmanager
@@ -85,6 +86,7 @@ def _startup():
     _started = True
     db.init(CONTENT)
     _dev_seed()
+    _env_account()
     tracker.start()
 
 
@@ -725,6 +727,26 @@ async def index():
 # ---------------------------------------------------------------------------
 # Development seed: an admin account whose credentials live in server/dev_seed.json
 # ---------------------------------------------------------------------------
+
+def _env_account():
+    """One login from environment variables (REMIND_LOGIN_EMAIL / REMIND_LOGIN_PASSWORD), created or
+    re-synced on every start. Keeps the password out of the repo, and on hosts that wipe the database
+    (Vercel /tmp) the account comes straight back. REMIND_LOGIN_ROLE: admin (default) or learner."""
+    email = os.getenv('REMIND_LOGIN_EMAIL', '').strip().lower()
+    pw = os.getenv('REMIND_LOGIN_PASSWORD', '')
+    if not email or len(pw) < 8:
+        return
+    role = 'member' if os.getenv('REMIND_LOGIN_ROLE') in ('learner', 'member') else 'admin'
+    u = db.one('SELECT id, password_hash, role FROM users WHERE email=?', (email,))
+    if not u:
+        uid = db.run('INSERT INTO users (public_id, email, name, password_hash, role, created_at) VALUES (?,?,?,?,?,?)',
+                     (security.public_id(), email, os.getenv('REMIND_LOGIN_NAME', 'Mystree'),
+                      security.hash_password(pw), role, db.now()))
+        with db.tx() as c:
+            refresh_stats(c, uid)
+    elif not security.verify_password(pw, u['password_hash']) or u['role'] != role:
+        db.run('UPDATE users SET password_hash=?, role=? WHERE id=?', (security.hash_password(pw), role, u['id']))
+
 
 def _dev_seed():
     if config.ENV != 'dev':
