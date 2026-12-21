@@ -59,6 +59,10 @@ the account is created, or its password re-synced, on every start. It is an admi
 the course); set `REMIND_LOGIN_ROLE=learner` for a plain learner. Vercel can only write to `/tmp`, which is wiped whenever an instance is recycled:
 accounts and progress **will not persist**. Good for showing the app, not for real learners.
 
+**Mock mode (no login).** On by default on Vercel: each visitor goes straight into the app with their own
+guest account, and logout and password settings are hidden. Set `REMIND_OPEN=0` to require login again, or
+`REMIND_OPEN=1` locally to try it.
+
 **Real learners.** Use a host with a persistent disk (Railway, Fly.io or Render with a volume, or any VPS):
 ```
 pip install -r requirements.txt

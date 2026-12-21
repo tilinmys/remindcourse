@@ -61,7 +61,7 @@
   const mins = sec => `${Math.max(1, Math.round(sec / 60))} min`;
   const pct = (a, b) => Math.round((a / b) * 100);
   const go = (path, replace) => { if (replace) location.replace('#' + path); else location.hash = path; };
-  const firstName = () => (state.user?.name || '').trim().split(/\s+/)[0] || 'there';
+  const firstName = () => (state.open && state.user?.name === 'Guest' ? '' : (state.user?.name || '').trim().split(/\s+/)[0]) || 'there';
 
   function photo(src, { alt = '', focus = 'center', eager = false, cls = '' } = {}) {
     return `<img class="${cls}" src="${src}" alt="${esc(alt)}" style="object-position:${focus}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -106,6 +106,7 @@
   }
   document.addEventListener('remind:signedout', () => {
     if (!state.user) return;
+    if (state.open) { location.reload(); return; }   // mock mode: a fresh guest is made on reload
     state.user = null; state.ready = false;
     toast('Log in again to carry on.', { icon: 'lock', title: 'Session ended', tone: 'info' });
     go('/login');
@@ -147,12 +148,12 @@
             <button class="avatar-btn" id="account-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Account">${esc(initial)}</button>
             <div class="menu" id="account-menu" role="menu" hidden>
               <div class="menu-head"><strong>${esc(state.user?.name || '')}</strong><span>${esc(state.user?.email || '')}</span></div>
-              <button class="menu-item" role="menuitem" data-act="settings">${icon('gear')}<span class="grow">Settings<small>Text size, reminders, name, password</small></span></button>
+              <button class="menu-item" role="menuitem" data-act="settings">${icon('gear')}<span class="grow">Settings<small>${state.open ? 'Text size, reminders, name' : 'Text size, reminders, name, password'}</small></span></button>
               <button class="menu-item" role="menuitem" data-act="help">${icon('help')}<span class="grow">Help centre<small>Questions and how things work</small></span></button>
               <button class="menu-item" role="menuitem" data-act="tour">${icon('play')}<span class="grow">Replay the welcome tour</span></button>
               ${admin ? `<a class="menu-item" role="menuitem" href="#/admin">${icon('users')}<span class="grow">Learner dashboard<small>Live progress for every learner</small></span></a>` : ''}
-              <div class="menu-sep" role="separator"></div>
-              <button class="menu-item" role="menuitem" data-act="logout">${icon('logout')}<span class="grow">Log out</span></button>
+              ${state.open ? '' : `<div class="menu-sep" role="separator"></div>
+              <button class="menu-item" role="menuitem" data-act="logout">${icon('logout')}<span class="grow">Log out</span></button>`}
             </div>
           </div>
         </div>
@@ -1200,7 +1201,7 @@
     let bootErr = null;
     try {
       const me = await withTimeout(api.me(), 15000);
-      state.user = me.user;
+      state.user = me.user; state.open = !!me.open;
       if (state.user) await withTimeout(loadAll(), 20000);
     } catch (e) {
       bootErr = e;

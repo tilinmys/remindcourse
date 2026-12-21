@@ -34,6 +34,7 @@ limiter = TokenBucket()
 # name: (tokens per second, burst)
 RULES = {
     'auth_ip':    (10 / 60, 10),     # 10 login/sign-up tries per minute per IP
+    'guest_ip':   (30 / 60, 30),     # mock mode: new guest accounts per IP
     'auth_email': (5 / 60, 5),       # 5 per minute per email address
     'beat':       (1.0, 12),         # heartbeats: 1/s sustained per play session (normal is 0.1/s)
     'api':        (20.0, 60),        # everything else, per user

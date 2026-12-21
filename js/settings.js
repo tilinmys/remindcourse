@@ -71,6 +71,7 @@
 
   function open({ user, startWeek = 1, onUser } = {}) {
     const ts = localStorage.getItem(TS_KEY) || 'md';
+    const guest = /@guest\.remind$/.test(user?.email || '');   // mock mode: no login, so no password
     const savedDay = +(localStorage.getItem('remind.remDay') ?? 1), savedTime = localStorage.getItem('remind.remTime') || '19:00';
     const html = `
       <section class="set-sec" aria-labelledby="set-ts">
@@ -100,10 +101,10 @@
           <button class="btn btn-secondary" type="submit">Save</button>
         </form>
         <p class="field-error" id="nm-err" role="alert"></p>
-        <p class="set-hint">Signed in as ${esc(user?.email || '')}</p>
+        ${guest ? '' : `<p class="set-hint">Signed in as ${esc(user?.email || '')}</p>`}
       </section>
 
-      <section class="set-sec" aria-labelledby="set-pw">
+      ${guest ? '' : `<section class="set-sec" aria-labelledby="set-pw">
         <h3 id="set-pw">${icon('lock')}Change password</h3>
         <form id="pw-form" novalidate>
           ${pwField('pw-cur', 'Current password', 'current-password')}
@@ -111,7 +112,7 @@
           <p class="set-hint">8+ characters. Signs out other devices.</p>
           <button class="btn btn-secondary btn-block" type="submit">Update password</button>
         </form>
-      </section>`;
+      </section>`}`;
 
     return sheet({
       title: 'Settings', icon: 'gear', size: 'medium', cls: 'settings', html,
@@ -145,7 +146,7 @@
           catch (x) { err.textContent = x.message; st.fail(); }
         });
         const pwForm = d.querySelector('#pw-form');
-        pwForm.addEventListener('submit', async e => {
+        pwForm?.addEventListener('submit', async e => {
           e.preventDefault();
           const cur = d.querySelector('#pw-cur'), nw = d.querySelector('#pw-new');
           const ec = d.querySelector('#pw-cur-err'), en = d.querySelector('#pw-new-err');

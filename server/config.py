@@ -34,6 +34,10 @@ SECRET = _secret()
 # Vercel overwrites X-Forwarded-For with the real client IP, so it is safe to trust there.
 TRUST_PROXY = os.getenv('REMIND_TRUST_PROXY') == '1' or ON_VERCEL
 
+# Mock / demo mode: no login. Every new visitor gets their own guest account automatically.
+# On by default on Vercel; set REMIND_OPEN=0 there to require login again (or REMIND_OPEN=1 locally to try it).
+OPEN_ACCESS = os.getenv('REMIND_OPEN', '1' if ON_VERCEL else '0') == '1'
+
 COOKIE_NAME = 'remind_session'
 COOKIE_SECURE = ENV != 'dev' or ON_VERCEL   # HTTPS-only cookies outside local development
 SESSION_TTL = 30 * 24 * 3600            # sliding 30-day sessions

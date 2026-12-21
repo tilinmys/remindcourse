@@ -297,10 +297,27 @@ async def logout(request: Request):
     return resp
 
 
+def _guest(ua, ip):
+    pid = security.public_id()
+    uid = db.run('INSERT INTO users (public_id, email, name, password_hash, created_at) VALUES (?,?,?,?,?)',
+                 (pid, f'guest-{pid}@guest.remind', 'Guest', security.hash_password(security.new_token()), db.now()))
+    with db.tx() as c:
+        refresh_stats(c, uid)
+    db.audit(uid, 'guest', ip=ip)
+    return db.one('SELECT * FROM users WHERE id=?', (uid,)), _create_session(uid, ua, ip)
+
+
 @app.get('/api/me')
-async def me(request: Request):
+async def me(request: Request, response: Response):
     u = await current_user(request, required=False)
-    return {'user': user_json(u) if u and u['status'] == 'active' else None}
+    if u and u['status'] != 'active':
+        u = None
+    if not u and config.OPEN_ACCESS:
+        ip = client_ip(request)
+        limit('guest_ip', ip)
+        u, token = await db.call(_guest, request.headers.get('user-agent', '')[:200], ip)
+        _set_cookie(response, token)
+    return {'user': user_json(u) if u else None, 'open': config.OPEN_ACCESS}
 
 
 class Flags(BaseModel):
