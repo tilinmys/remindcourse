@@ -1,0 +1,610 @@
+{
+ "images": {
+  "login": {
+   "src": "assets/stock/login.jpg",
+   "focus": "35% center",
+   "alt": "A woman reading a book at home"
+  },
+  "complete": {
+   "src": "assets/stock/complete.jpg",
+   "focus": "center 30%",
+   "alt": "A woman raising her arms in the sunshine"
+  }
+ },
+ "weeks": [
+  {
+   "n": 1,
+   "image": {
+    "src": "assets/stock/w1.jpg",
+    "small": "assets/stock/w1-sm.jpg",
+    "focus": "center 40%"
+   },
+   "theme": "Attention",
+   "summary": "Notice where your focus goes, and practise gently bringing it back.",
+   "videos": [
+    {
+     "title": "Noticing your attention",
+     "duration": 78.0,
+     "about": "Why attention drifts, and a simple way to notice it without judging yourself.",
+     "reflection": {
+      "title": "Noticing your attention",
+      "body": "Pick an everyday moment to notice where your attention goes. If it wanders, gently return to what you were doing.",
+      "affirmations": [
+       "I can bring my attention back, one moment at a time.",
+       "I can practise without expecting perfection."
+      ]
+     },
+     "id": "w1v1",
+     "quiz": [
+      {
+       "id": "w1v1q1",
+       "prompt": "When you notice your attention has wandered, what does the video suggest?",
+       "options": [
+        "Stop the task and try again later",
+        "Gently bring it back to what you were doing",
+        "Push on without pausing"
+       ],
+       "answer": 1,
+       "why": "Noticing and gently returning is the practice itself."
+      },
+      {
+       "id": "w1v1q2",
+       "prompt": "Noticing that your mind wandered is…",
+       "options": [
+        "Something to ignore",
+        "A sign you're doing it wrong",
+        "A moment of awareness"
+       ],
+       "answer": 2,
+       "why": "Every time you notice, you're training attention."
+      }
+     ]
+    },
+    {
+     "title": "Making room for a pause",
+     "duration": 60.0,
+     "about": "How a short pause between tasks can help you choose what comes next.",
+     "reflection": {
+      "title": "Making room for a pause",
+      "body": "Before starting a new task, take a moment to notice what you need. Then choose what you want to do next.",
+      "affirmations": [
+       "I can give myself a moment to pause.",
+       "I can take the next step at my own pace."
+      ]
+     },
+     "id": "w1v2",
+     "quiz": [
+      {
+       "id": "w1v2q1",
+       "prompt": "When is a good moment for a short pause?",
+       "options": [
+        "Only when you feel exhausted",
+        "Only at the end of the day",
+        "Before starting a new task"
+       ],
+       "answer": 2,
+       "why": "A pause between tasks helps you choose what comes next."
+      },
+      {
+       "id": "w1v2q2",
+       "prompt": "What is the pause for?",
+       "options": [
+        "Checking your phone",
+        "Resting your eyes only",
+        "Noticing what you need and choosing your next step"
+       ],
+       "answer": 2,
+       "why": "It's a moment to check in with yourself."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "Attention log",
+    "minutes": 10,
+    "instructions": "Over the next few days, write down a few moments when you noticed your attention drift. There are no right or wrong answers.",
+    "prompts": [
+     "When did you notice your attention drift?",
+     "What were you doing at the time?",
+     "What helped you return to the task?",
+     "One small pause I would like to try this week:"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "image": {
+    "src": "assets/stock/w2.jpg",
+    "small": "assets/stock/w2-sm.jpg",
+    "focus": "center 50%"
+   },
+   "theme": "Memory",
+   "summary": "Everyday strategies that make remembering easier.",
+   "videos": [
+    {
+     "title": "How memory works day to day",
+     "duration": 85.0,
+     "about": "A plain-language look at how we store and recall everyday information.",
+     "reflection": {
+      "title": "Linking new to known",
+      "body": "When you learn something new today, connect it to something you already know: a place, a person or a picture.",
+      "affirmations": [
+       "My memory responds to the care I give it.",
+       "Forgetting sometimes is part of being human."
+      ]
+     },
+     "id": "w2v1",
+     "quiz": [
+      {
+       "id": "w2v1q1",
+       "prompt": "Which helps a new memory stick?",
+       "options": [
+        "Reading it once quickly",
+        "Linking it to something you already know",
+        "Trying not to think about it"
+       ],
+       "answer": 1,
+       "why": "Connections give new information somewhere to live."
+      },
+      {
+       "id": "w2v1q2",
+       "prompt": "Occasional forgetting is…",
+       "options": [
+        "A normal part of being human",
+        "Always a warning sign",
+        "Something that can't improve"
+       ],
+       "answer": 0,
+       "why": "Everyone forgets sometimes, and habits help."
+      }
+     ]
+    },
+    {
+     "title": "Building memory cues",
+     "duration": 67.0,
+     "about": "Set up routines and reminders so important things have a home.",
+     "reflection": {
+      "title": "A home for important things",
+      "body": "Choose one spot for your keys, glasses or phone. Each time you put them down, say the place out loud.",
+      "affirmations": [
+       "Small routines can carry a big load.",
+       "I can create cues that support me."
+      ]
+     },
+     "id": "w2v2",
+     "quiz": [
+      {
+       "id": "w2v2q1",
+       "prompt": "A good memory cue for your keys is…",
+       "options": [
+        "Wherever is convenient that day",
+        "Buying spare keys",
+        "One set place, said out loud as you put them down"
+       ],
+       "answer": 2,
+       "why": "A fixed place plus saying it aloud creates a strong cue."
+      },
+      {
+       "id": "w2v2q2",
+       "prompt": "Routines help memory because…",
+       "options": [
+        "They make days boring",
+        "They replace memory entirely",
+        "They take load off your mind"
+       ],
+       "answer": 2,
+       "why": "Routines free up attention for other things."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "My memory toolkit",
+    "minutes": 10,
+    "instructions": "List the things you most often misplace or forget, and choose a cue for each one.",
+    "prompts": [
+     "Things I often forget or misplace:",
+     "A cue or routine I could use for each:",
+     "Where will I keep my reminders?",
+     "How did it go by the end of the week?"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "image": {
+    "src": "assets/stock/w3.jpg",
+    "small": "assets/stock/w3-sm.jpg",
+    "focus": "30% center"
+   },
+   "theme": "Stress and calm",
+   "summary": "Understand how stress affects thinking, and practise calming tools.",
+   "videos": [
+    {
+     "title": "Stress and the thinking brain",
+     "duration": 63.0,
+     "about": "What stress does to focus and memory, and why calm helps you think clearly.",
+     "reflection": {
+      "title": "Noticing tension",
+      "body": "Scan from your shoulders down to your hands. Notice any tightness and let it soften as you breathe out.",
+      "affirmations": [
+       "I can notice stress without being carried away by it.",
+       "Calm is a skill I am building."
+      ]
+     },
+     "id": "w3v1",
+     "quiz": [
+      {
+       "id": "w3v1q1",
+       "prompt": "How can stress affect thinking?",
+       "options": [
+        "It always sharpens focus",
+        "It has no effect",
+        "It can make focus and memory harder"
+       ],
+       "answer": 2,
+       "why": "Stress competes for the same attention you need to think."
+      },
+      {
+       "id": "w3v1q2",
+       "prompt": "A good first step when you feel tense is…",
+       "options": [
+        "Ignore it",
+        "Notice where the tension sits in your body",
+        "Have more coffee"
+       ],
+       "answer": 1,
+       "why": "Noticing is the first step to softening."
+      }
+     ]
+    },
+    {
+     "title": "A calming breath",
+     "duration": 74.0,
+     "about": "A short breathing practice you can use anywhere.",
+     "reflection": {
+      "title": "A slower exhale",
+      "body": "Breathe in for a count of four and out for a count of six. Repeat three times whenever you switch tasks.",
+      "affirmations": [
+       "My breath is always with me.",
+       "I can slow down when I need to."
+      ]
+     },
+     "id": "w3v2",
+     "quiz": [
+      {
+       "id": "w3v2q1",
+       "prompt": "In the calming breath, the out-breath is…",
+       "options": [
+        "Longer than the in-breath",
+        "Shorter than the in-breath",
+        "Held for ten seconds"
+       ],
+       "answer": 0,
+       "why": "A longer exhale helps the body settle."
+      },
+      {
+       "id": "w3v2q2",
+       "prompt": "When can you use the calming breath?",
+       "options": [
+        "Only before bed",
+        "Only lying down",
+        "Anywhere, for example when switching tasks"
+       ],
+       "answer": 2,
+       "why": "It's portable: use it whenever you need it."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "My calm plan",
+    "minutes": 12,
+    "instructions": "Think about the moments that feel most stressful in a typical week, and plan one calming step for each.",
+    "prompts": [
+     "Moments in my week that feel stressful:",
+     "What I notice in my body at those times:",
+     "One calming step I will try:",
+     "Who or what helps me feel steady?"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "image": {
+    "src": "assets/stock/w4.jpg",
+    "small": "assets/stock/w4-sm.jpg",
+    "focus": "center 60%"
+   },
+   "theme": "Sleep and rest",
+   "summary": "How rest supports the mind, and routines that make it easier.",
+   "videos": [
+    {
+     "title": "Why rest matters for the mind",
+     "duration": 70.0,
+     "about": "The link between sleep, mood and memory.",
+     "reflection": {
+      "title": "Winding down",
+      "body": "An hour before bed, dim the lights and put one screen away. Notice how your evening feels.",
+      "affirmations": [
+       "Rest is part of looking after my mind.",
+       "I can let the day settle."
+      ]
+     },
+     "id": "w4v1",
+     "quiz": [
+      {
+       "id": "w4v1q1",
+       "prompt": "Good rest supports…",
+       "options": [
+        "Mood and memory",
+        "Only physical energy",
+        "Nothing you can notice"
+       ],
+       "answer": 0,
+       "why": "Sleep is when the brain consolidates memories."
+      },
+      {
+       "id": "w4v1q2",
+       "prompt": "A helpful wind-down step is…",
+       "options": [
+        "Scrolling until you feel sleepy",
+        "A large late meal",
+        "Dimming the lights and putting a screen away"
+       ],
+       "answer": 2,
+       "why": "Lower light and fewer screens signal it's time to rest."
+      }
+     ]
+    },
+    {
+     "title": "Restful routines",
+     "duration": 81.0,
+     "about": "Simple morning and evening habits that support better rest.",
+     "reflection": {
+      "title": "Your morning anchor",
+      "body": "Get some daylight within an hour of waking, by a window or on a short walk.",
+      "affirmations": [
+       "Each morning is a fresh start.",
+       "Gentle routines help me feel ready."
+      ]
+     },
+     "id": "w4v2",
+     "quiz": [
+      {
+       "id": "w4v2q1",
+       "prompt": "A morning anchor from the video is…",
+       "options": [
+        "Getting daylight soon after waking",
+        "Checking emails in bed",
+        "Skipping breakfast"
+       ],
+       "answer": 0,
+       "why": "Morning light helps set your body clock."
+      },
+      {
+       "id": "w4v2q2",
+       "prompt": "Routines work best when they are…",
+       "options": [
+        "Gentle and repeatable",
+        "Different every day",
+        "Strict and complicated"
+       ],
+       "answer": 0,
+       "why": "Small, kind routines are easier to keep."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "Sleep diary",
+    "minutes": 8,
+    "instructions": "For a few nights, note when you went to bed, when you woke and how rested you felt.",
+    "prompts": [
+     "What time did I go to bed and wake up?",
+     "How rested did I feel, from 1 to 5?",
+     "What helped me wind down?",
+     "One change I would like to keep:"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "image": {
+    "src": "assets/stock/w5.jpg",
+    "small": "assets/stock/w5-sm.jpg",
+    "focus": "center 70%"
+   },
+   "theme": "Movement and connection",
+   "summary": "Gentle movement and time with others both help keep the mind active.",
+   "videos": [
+    {
+     "title": "Moving for a healthy brain",
+     "duration": 77.0,
+     "about": "Why light, regular movement is good for thinking.",
+     "reflection": {
+      "title": "Movement snacks",
+      "body": "After sitting for a while, add two minutes of gentle movement: stand, stretch or walk to a window.",
+      "affirmations": [
+       "Every bit of movement counts.",
+       "I can move in ways that feel good to me."
+      ]
+     },
+     "id": "w5v1",
+     "quiz": [
+      {
+       "id": "w5v1q1",
+       "prompt": "Which counts as helpful movement?",
+       "options": [
+        "Only an hour at the gym",
+        "Only running",
+        "Even two minutes of stretching"
+       ],
+       "answer": 2,
+       "why": "Every bit of movement counts."
+      },
+      {
+       "id": "w5v1q2",
+       "prompt": "A 'movement snack' fits best after…",
+       "options": [
+        "A long walk",
+        "Sitting for a while",
+        "Going to bed"
+       ],
+       "answer": 1,
+       "why": "Short breaks from sitting keep you energised."
+      }
+     ]
+    },
+    {
+     "title": "Staying connected",
+     "duration": 88.0,
+     "about": "How conversation and company keep the mind engaged.",
+     "reflection": {
+      "title": "Reaching out",
+      "body": "Think of one person you enjoy talking with. Send them a short message or plan a call this week.",
+      "affirmations": [
+       "My connections matter.",
+       "Reaching out is a kindness to us both."
+      ]
+     },
+     "id": "w5v2",
+     "quiz": [
+      {
+       "id": "w5v2q1",
+       "prompt": "Why does connection help the mind?",
+       "options": [
+        "It replaces sleep",
+        "It doesn't",
+        "Conversation keeps the brain engaged"
+       ],
+       "answer": 2,
+       "why": "Talking and listening exercise many thinking skills."
+      },
+      {
+       "id": "w5v2q2",
+       "prompt": "A small step this week could be…",
+       "options": [
+        "Avoiding plans",
+        "Waiting for others to call",
+        "Sending a short message to someone you enjoy"
+       ],
+       "answer": 2,
+       "why": "Small reach-outs build connection."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "Connection map",
+    "minutes": 10,
+    "instructions": "Map the people and activities that keep you active and connected.",
+    "prompts": [
+     "People I enjoy spending time with:",
+     "Activities that get me moving:",
+     "One person I will contact this week:",
+     "One new activity I would like to try:"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "image": {
+    "src": "assets/stock/w6.jpg",
+    "small": "assets/stock/w6-sm.jpg",
+    "focus": "center 35%"
+   },
+   "theme": "Keeping it going",
+   "summary": "Look back on what helped, and plan how to carry it forward.",
+   "videos": [
+    {
+     "title": "Looking back on your progress",
+     "duration": 84.0,
+     "about": "A look back over the past five weeks.",
+     "reflection": {
+      "title": "What helped most",
+      "body": "Look back over the past five weeks. Which small practice made the biggest difference for you?",
+      "affirmations": [
+       "I have grown more than I realise.",
+       "Small steps add up."
+      ]
+     },
+     "id": "w6v1",
+     "quiz": [
+      {
+       "id": "w6v1q1",
+       "prompt": "Looking back over the weeks helps you…",
+       "options": [
+        "Notice which practices made a difference",
+        "Start over",
+        "Feel guilty about missed days"
+       ],
+       "answer": 0,
+       "why": "Reflection shows you what works for you."
+      },
+      {
+       "id": "w6v1q2",
+       "prompt": "Progress is made of…",
+       "options": [
+        "Big changes only",
+        "Perfect weeks only",
+        "Small steps that add up"
+       ],
+       "answer": 2,
+       "why": "Consistency beats perfection."
+      }
+     ]
+    },
+    {
+     "title": "Your plan for the months ahead",
+     "duration": 66.0,
+     "about": "Choose the practices you want to keep, and build them into your week.",
+     "reflection": {
+      "title": "Carrying it forward",
+      "body": "Pick two practices to keep. Decide when and where each one will happen in your week.",
+      "affirmations": [
+       "I know what helps me.",
+       "I can keep going, one week at a time."
+      ]
+     },
+     "id": "w6v2",
+     "quiz": [
+      {
+       "id": "w6v2q1",
+       "prompt": "How many practices does the video suggest keeping?",
+       "options": [
+        "All of them, every day",
+        "Two, each with a set time and place",
+        "None"
+       ],
+       "answer": 1,
+       "why": "Two well-planned habits are easier to keep."
+      },
+      {
+       "id": "w6v2q2",
+       "prompt": "Deciding when and where helps because…",
+       "options": [
+        "It isn't needed",
+        "It turns intentions into habits",
+        "It makes things harder"
+       ],
+       "answer": 1,
+       "why": "A clear plan makes the habit automatic."
+      }
+     ]
+    }
+   ],
+   "worksheet": {
+    "title": "My ongoing plan",
+    "minutes": 12,
+    "instructions": "Write down the practices you want to keep, and when you will do them.",
+    "prompts": [
+     "The practices that helped me most:",
+     "When and where I will do them:",
+     "What might get in the way, and how I will handle it:",
+     "A note to myself for the months ahead:"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Copy to server/dev_seed.json and set your own passwords. Development only (REMIND_ENV=dev); never used in production.",
+  "admin": {
+    "email": "admin@remind.test",
+    "name": "ReMind Admin",
+    "password": "change-me-admin"
+  },
+  "test_learner": {
+    "name": "Asha",
+    "email": "asha@remind.test",
+    "password": "change-me-test-learner"
+  }
+}

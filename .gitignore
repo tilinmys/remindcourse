@@ -1,0 +1,19 @@
+# Learner data, signing key (generated on first run)
+data/
+
+# Dev accounts with real passwords: copy server/dev_seed.example.json to server/dev_seed.json
+server/dev_seed.json
+
+# Local tool settings
+.claude/*
+!.claude/launch.json
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+Thumbs.db
