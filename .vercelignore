@@ -1,0 +1,13 @@
+# Vercel serves ReMind as a static demo (js/mock.js runs the program in the browser).
+# Leave out the Python server so Vercel doesn't build a function from it; keep server/content.json.
+app.py
+requirements.txt
+server/*.py
+server/requirements.txt
+server/schema.sql
+server/*.example.json
+server/dev_seed.json
+data/
+tools/
+docs/
+.claude/

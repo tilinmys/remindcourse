@@ -51,17 +51,13 @@ docs/ARCHITECTURE.md       system design, algorithms, scaling path, sources
 
 ## Deploying
 
-**Vercel (demo only).** `app.py`, `requirements.txt` and `vercel.json` at the root let Vercel run the app as one
-Python function. Set `REMIND_SECRET` (any long random string) in the project's environment variables so signed
-video links work across instances.
-For a login that always exists, also set `REMIND_LOGIN_EMAIL` and `REMIND_LOGIN_PASSWORD` (8+ characters);
-the account is created, or its password re-synced, on every start. It is an admin (sees Learners and can take
-the course); set `REMIND_LOGIN_ROLE=learner` for a plain learner. Vercel can only write to `/tmp`, which is wiped whenever an instance is recycled:
-accounts and progress **will not persist**. Good for showing the app, not for real learners.
+**Vercel (static demo, no login).** Vercel serves ReMind as plain files (`vercel.json`, `.vercelignore`) and
+`js/mock.js` runs the program in the browser: no server, no accounts, progress kept in that browser.
+It switches on automatically on `*.vercel.app`; add `?mock=1` to try it anywhere, `?mock=0` to turn it off.
+The Python server can't run reliably on Vercel: it keeps playback state in memory and data in SQLite, and Vercel
+runs several short-lived copies with no shared disk.
 
-**Mock mode (no login).** On by default on Vercel: each visitor goes straight into the app with their own
-guest account, and logout and password settings are hidden. Set `REMIND_OPEN=0` to require login again, or
-`REMIND_OPEN=1` locally to try it.
+**Mock mode on the real server.** `REMIND_OPEN=1` skips login there too: each visitor gets a guest account.
 
 **Real learners.** Use a host with a persistent disk (Railway, Fly.io or Render with a volume, or any VPS):
 ```

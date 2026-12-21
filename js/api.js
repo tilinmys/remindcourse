@@ -28,6 +28,7 @@
   }
 
   async function request(method, url, body, opts = {}) {
+    if (window.ReMindMock) return window.ReMindMock.handle(method, url, body, ApiError);   // static demo: no server
     const headers = { 'X-Remind': '1' };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     let res;

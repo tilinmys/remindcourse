@@ -4,14 +4,37 @@
     {
       "name": "remind",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "uvicorn", "server.main:app", "--host", "127.0.0.1", "--port", "5391"],
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "server.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5391"
+      ],
       "port": 5391
     },
     {
       "name": "remind-test",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-c", "import os; os.environ.update(REMIND_MAX_RATE='16', REMIND_DB='data/test.db'); import uvicorn; uvicorn.run('server.main:app', host='127.0.0.1', port=5393)"],
+      "runtimeArgs": [
+        "-c",
+        "import os; os.environ.update(REMIND_MAX_RATE='16', REMIND_DB='data/test.db'); import uvicorn; uvicorn.run('server.main:app', host='127.0.0.1', port=5393)"
+      ],
       "port": 5393
+    },
+    {
+      "name": "remind-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5395",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5395
     }
   ]
 }
