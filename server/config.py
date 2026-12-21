@@ -4,8 +4,11 @@ import pathlib
 import secrets
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / 'data'
-DATA_DIR.mkdir(exist_ok=True)
+# Vercel (and other serverless hosts) only allow writing to /tmp, and /tmp is wiped when an
+# instance is recycled: fine for a demo, not for real learners (use a host with a disk, or Postgres).
+ON_VERCEL = bool(os.getenv('VERCEL'))
+DATA_DIR = pathlib.Path(os.getenv('REMIND_DATA_DIR') or ('/tmp/remind' if ON_VERCEL else ROOT / 'data'))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 ENV = os.getenv('REMIND_ENV', 'dev')                     # dev | prod
 DB_PATH = os.getenv('REMIND_DB', str(DATA_DIR / 'remind.db'))
@@ -28,10 +31,11 @@ SECRET = _secret()
 
 # Only trust X-Forwarded-For when a reverse proxy / load balancer that sets it sits in front.
 # Otherwise any client could fake its IP and dodge the per-IP login limits.
-TRUST_PROXY = os.getenv('REMIND_TRUST_PROXY') == '1'
+# Vercel overwrites X-Forwarded-For with the real client IP, so it is safe to trust there.
+TRUST_PROXY = os.getenv('REMIND_TRUST_PROXY') == '1' or ON_VERCEL
 
 COOKIE_NAME = 'remind_session'
-COOKIE_SECURE = ENV != 'dev'            # HTTPS-only cookies outside local development
+COOKIE_SECURE = ENV != 'dev' or ON_VERCEL   # HTTPS-only cookies outside local development
 SESSION_TTL = 30 * 24 * 3600            # sliding 30-day sessions
 SESSION_CACHE_TTL = 60                  # seconds a validated session is cached in memory
 

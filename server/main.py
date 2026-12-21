@@ -75,11 +75,22 @@ bus = Bus()
 tracker = Tracker(bus, admin_rows)
 
 
-@asynccontextmanager
-async def lifespan(app):
+_started = False
+
+
+def _startup():
+    global _started
+    if _started:
+        return
+    _started = True
     db.init(CONTENT)
     _dev_seed()
     tracker.start()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    _startup()
     yield
     await tracker.stop()
 
@@ -98,6 +109,7 @@ CSP = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; 
 
 @app.middleware('http')
 async def guard(request: Request, call_next):
+    _startup()      # serverless hosts may skip ASGI lifespan events: make sure the DB is ready
     # CSRF: state-changing API calls must carry a custom header. Browsers won't send custom headers
     # cross-site without a CORS pre-flight, which this server never grants.
     if request.url.path.startswith('/api/') and request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):

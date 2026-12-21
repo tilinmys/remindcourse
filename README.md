@@ -48,3 +48,17 @@ docs/ARCHITECTURE.md       system design, algorithms, scaling path, sources
 | `REMIND_SECRET` | HMAC key for signed media URLs |
 | `REMIND_DB` | Database path |
 | `REMIND_TRUST_PROXY=1` | Only behind a load balancer that sets `X-Forwarded-For` |
+
+## Deploying
+
+**Vercel (demo only).** `app.py`, `requirements.txt` and `vercel.json` at the root let Vercel run the app as one
+Python function. Set `REMIND_SECRET` (any long random string) in the project's environment variables so signed
+video links work across instances. Vercel can only write to `/tmp`, which is wiped whenever an instance is recycled:
+accounts and progress **will not persist**. Good for showing the app, not for real learners.
+
+**Real learners.** Use a host with a persistent disk (Railway, Fly.io or Render with a volume, or any VPS):
+```
+pip install -r requirements.txt
+REMIND_ENV=prod REMIND_SECRET=... REMIND_DATA_DIR=/data python -m uvicorn server.main:app --host 0.0.0.0 --port 8000
+```
+Or move the database to Postgres to stay on Vercel.
